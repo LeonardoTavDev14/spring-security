@@ -8,17 +8,21 @@ import java.util.Set;
 
 @Document(collection = "users")
 public class User {
+    // atributos da entidade User
     @Id
     private String id;
     private String name;
     private String email;
     private String password;
 
+    // referênciando tabela de roles para capturar a role do usuário ou criar uma nova role
     @DBRef
     private Set<Role> roles = new HashSet<>();
 
+    // inicializador vazio
     public User() {}
 
+    // getters e setters
     public String getName() {
         return name;
     }

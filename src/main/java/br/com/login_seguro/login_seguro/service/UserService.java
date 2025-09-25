@@ -19,15 +19,19 @@ import java.util.stream.Collectors;
 @Service
 public class UserService implements UserDetailsService {
 
+    // instância da userRepository
     @Autowired
     private UserRepository userRepository;
 
+    // instância da roleRepository
     @Autowired
     private RoleRepository roleRepository;
 
+    // instância do passwordEncoder (bcrypt)
     @Autowired
     private PasswordEncoder passwordEncoder;
 
+    // validando informações do usuário
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userRepository.findByEmail(username);
@@ -39,6 +43,7 @@ public class UserService implements UserDetailsService {
         return new org.springframework.security.core.userdetails.User(user.getEmail(), user.getPassword(), user.getRoles().stream().map(role -> new SimpleGrantedAuthority(role.getName())).collect(Collectors.toSet()));
     }
 
+    // salvando informações do usuário no banco de dados e cadastrando role caso não tenha
     public void saveUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
 

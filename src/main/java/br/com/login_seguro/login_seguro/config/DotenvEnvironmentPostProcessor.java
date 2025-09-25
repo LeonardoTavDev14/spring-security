@@ -7,6 +7,7 @@ import org.springframework.core.env.ConfigurableEnvironment;
 
 public class DotenvEnvironmentPostProcessor implements EnvironmentPostProcessor {
     @Override
+    // configurando dotenv para utilizar as variaveis de ambiente
     public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
         Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
         dotenv.entries().forEach(entry ->

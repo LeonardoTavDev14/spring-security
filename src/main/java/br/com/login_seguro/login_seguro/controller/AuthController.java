@@ -16,11 +16,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 public class AuthController {
 
     @Autowired
+    // instância da userService
     private UserService userService;
 
     @Autowired
+    // instância da userRepository
     private UserRepository userRepository;
 
+    // rota para a página inicial, carregando o nome do usuário logado
     @GetMapping("/")
     public String home(Model model, @AuthenticationPrincipal UserDetails userDetails) {
         User user = userRepository.findByEmail(userDetails.getUsername());
@@ -29,17 +32,20 @@ public class AuthController {
         return "index";
     }
 
+    // rota para o login
     @GetMapping("/login")
     public String login() {
         return "login";
     }
 
+    // rota para o mostrar o formulário de cadastro para o usuário
     @GetMapping("/cadastro")
     public String showUser(Model model) {
         model.addAttribute("user", new User());
         return "cadastro";
     }
 
+    // rota para cadastrar usuário no banco de dados
     @PostMapping("/cadastro")
     public String createUser(@ModelAttribute("user") User user) {
         userService.saveUser(user);
