@@ -9,7 +9,7 @@
 
 Este projeto é um sistema de autenticação e autorização de usuários desenvolvido como atividade acadêmica. Foi construído de forma modular e genérica para servir como uma base robusta e segura para futuros projetos, como a implementação em um Projeto Final de Curso (PFC).
 
-O sistema permite o cadastro completo de usuários, controle de acesso baseado em perfis (roles) e um fluxo de login e logout seguro, utilizando as melhores práticas do ecossistema Spring.
+O sistema permite o cadastro completo de usuários, controle de acesso baseado em perfis (roles) e um fluxo de login e logout seguro. A configuração de ambiente é gerenciada de forma segura através de variáveis de ambiente com um arquivo `.env`.
 
 ---
 
@@ -17,9 +17,8 @@ O sistema permite o cadastro completo de usuários, controle de acesso baseado e
 
 - **Cadastro de Usuários:** Formulário para registro de novos usuários com nome, e-mail, idade e senha.
 - **Autenticação Segura:** Login utilizando e-mail e senha, com validação e criptografia de senhas (BCrypt).
-- **Controle de Acesso:** Proteção de rotas baseada no status de autenticação do usuário.
+- **Gerenciamento Seguro de Segredos:** Utilização de arquivo `.env` para carregar dados sensíveis, como a URL do banco de dados, sem expô-los no código-fonte.
 - **Interface Reativa:** Páginas construídas com Thymeleaf, permitindo a exibição dinâmica de informações.
-- **Design Desacoplado:** A interface foi construída para ser facilmente adaptável a diferentes temas visuais.
 
 ---
 
@@ -31,6 +30,7 @@ O sistema permite o cadastro completo de usuários, controle de acesso baseado e
 - **Spring Data MongoDB:** Integração e comunicação com o banco de dados MongoDB.
 - **MongoDB Atlas:** Banco de dados NoSQL em nuvem para armazenamento das informações.
 - **Thymeleaf:** Motor de templates para a construção das páginas HTML.
+- **Dotenv Spring:** Biblioteca para carregar variáveis de ambiente a partir de um arquivo `.env`.
 - **Maven:** Gerenciador de dependências e build do projeto.
 
 ---
@@ -54,13 +54,13 @@ Siga os passos abaixo para configurar e executar o projeto em sua máquina local
     cd seu-repositorio
     ```
 
-2.  **Configure as variáveis de ambiente:**
-    - Na pasta `src/main/resources/`, localize o arquivo `application.properties.example`.
-    - Crie uma cópia deste arquivo e renomeie-a para `application.properties`.
-    - Abra o `application.properties` e substitua a linha abaixo pela sua string de conexão do MongoDB Atlas:
-      ```properties
-      spring.data.mongodb.uri=mongodb+srv://<SEU_USUARIO>:<SUA_SENHA>@<SEU_CLUSTER>.mongodb.net/<NOME_DO_BANCO>?retryWrites=true&w=majority
+2.  **Crie o arquivo de ambiente `.env`:**
+    - Na **raiz do projeto**, crie um arquivo chamado `.env`.
+    - Dentro dele, adicione sua string de conexão do MongoDB Atlas, como no exemplo abaixo:
       ```
+      MONGO_URI=mongodb+srv://<SEU_USUARIO>:<SUA_SENHA>@<SEU_CLUSTER>.mongodb.net/<NOME_DO_BANCO>?retryWrites=true&w=majority
+      ```
+    - **Importante:** O arquivo `.env` já está incluído no `.gitignore` e não deve ser enviado para o repositório.
 
 3.  **Execute a aplicação:**
     - Pelo terminal, na raiz do projeto, execute o comando:
