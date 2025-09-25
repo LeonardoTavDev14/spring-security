@@ -15,7 +15,7 @@ O sistema permite o cadastro completo de usuários, controle de acesso baseado e
 
 ## ✨ Funcionalidades
 
-- **Cadastro de Usuários:** Formulário para registro de novos usuários com nome, e-mail, idade e senha.
+- **Cadastro de Usuários:** Formulário para registro de novos usuários com nome, e-mail e senha.
 - **Autenticação Segura:** Login utilizando e-mail e senha, com validação e criptografia de senhas (BCrypt).
 - **Gerenciamento Seguro de Segredos:** Utilização de arquivo `.env` para carregar dados sensíveis, como a URL do banco de dados, sem expô-los no código-fonte.
 - **Interface Reativa:** Páginas construídas com Thymeleaf, permitindo a exibição dinâmica de informações.
