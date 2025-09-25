@@ -1,0 +1,2 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+  br.com.login_seguro.login_seguro.config.DotenvEnvironmentPostProcessor
